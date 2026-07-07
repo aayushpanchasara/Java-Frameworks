@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Customer Management</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class=" min-h-screen">
+	<div class="w-full h-screen flex">
+		<div class="w-[50%] h-screen grid lg:grid-cols-3 gap-4">
+			<div class="bg-blue-300"></div>
+			<div class="bg-red-300 "></div>
+			<div class="bg-black-300 "></div>
+			<div class="bg-green-300 "></div>
+			<div class="bg-sky-300 "></div>
+			<div class="bg-pink-300 "></div>
+			<div class="bg-olive-300"></div>
+			<div class="bg-yellow-300"></div>
+			<div class="bg-slate-300"></div>
+		</div>
+		<div class="w-[50%] h-screen p-6 flex justify-center items-center text-slate-800">
+		<div class="h-[50%] w-[60%] m-10 p-10 bg-gray-100 flex justify-center items-start flex-col rounded-xl shadow-xl">
+			<h1 class="mb-3 font-bold text-4xl">Customer Manager</h1>
+			<p class="mb-5 medium font-bold text-lg">A place where you can add new customer, view all the customer, update the customer, delete the customers.</p>
+			<div>
+			<a href="/customers">
+				<button class="px-4 py-2 bg-orange-500 text-white font-medium rounded-md mr-5">View All customers</button>
+			</a>
+			<a href="/customers/add">
+				<button class="px-4 py-2 bg-sky-500 text-white font-medium rounded-md">Add Customer</button>
+			</a>
+			</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

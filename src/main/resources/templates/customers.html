@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Customer Management</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen">
+	<div th:if="${successMessage}" class="fixed top-6 right-6 mb-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg">
+    	<span th:text="${successMessage}"></span>
+	</div>
+	<div class="max-w-7xl mx-auto px-8 py-8">
+		<a href="/"> <button class="mb-8 bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-3 rounded-lg shadow-md transition">Go Home</button></a>
+		<div class="container grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+			<div th:each="customer: ${customers}">
+				<div class="card bg-white rounded-xl shadow-lg border border-gray-200 p-6">
+					<h2 class="text-xl font-bold text-gray-800 mb-5"> Customer #<span th:text="${customer.id}"></span> </h2>
+					<div class="space-y-3 text-gray-700">
+						<p><span class="font-semibold text-gray-900">First Name:</span> <span th:text="${customer.firstName}"></span></p>
+						<p><span class="font-semibold text-gray-900">Last Name:</span> <span th:text="${customer.lastName}"></span></p>
+						<p><span class="font-semibold text-gray-900">Email:</span> <span th:text="${customer.email}"></span></p>
+						<p><span class="font-semibold text-gray-900">Date of Birth:</span> <span th:text="${customer.dateOfBirth}"></span></p>
+						<p><span class="font-semibold text-gray-900">Age:</span> <span th:text="${customer.age}"></span></p>
+						<p><span class="font-semibold text-gray-900">Gender:</span> <span th:text="${customer.gender}"></span></p>
+						<p><span class="font-semibold text-gray-900">Mobile:</span> <span th:text="${customer.mobile}"></span></p>
+						<p><span class="font-semibold text-gray-900">AddressLine 1:</span> <span th:text="${customer.addressLine1}"></span></p>
+						<p><span class="font-semibold text-gray-900">AddressLine 2:</span> <span th:text="${customer.addressLine2}"></span></p>
+					</div>
+					<div class="flex justify-end gap-3 mt-8">
+						<a th:href="@{/customers/edit/{id}(id=${customer.id})}"> <button class="bg-amber-500 hover:bg-amber-600 text-white px-5 py-2 rounded-lg font-medium shadow"> Edit </button> </a>
+						<a th:href="@{/customers/delete/{id}(id=${customer.id})}"> <button class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-lg font-medium shadow"> Delete </button> </a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>
